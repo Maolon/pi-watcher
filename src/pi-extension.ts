@@ -730,7 +730,7 @@ export default function watcherExtension(pi: PiExtensionAPI, options: WatcherExt
     promptSnippet: 'watcher: monitor long-running tasks (file logs or check commands); wakes via pi-relay on facts',
     promptGuidelines: [
       'Prefer watcher over sleep/polling loops, scheduled retries, or write_stdin polling for long tasks and multi-step scripts; check status via inspect/check (not ad-hoc bash) and pause/close cancelled watches.',
-      'Use watch-file for growing files (exec_command logs: path=<log_path>, okPattern="__EXEC_EXIT__:0", failPattern="__EXEC_EXIT__:-?[1-9]"; marker auto-injected), watch-check for remote/file-less state (CI/cloud/health), and register only for custom policy/obligations; add semanticMode="shadow"|"active" for Jev review beyond patterns.',
+      'Use watch-file for growing files (exec_command logs: path=<log_path>, okPattern="__EXEC_EXIT__:0", failPattern="__EXEC_EXIT__:-?[1-9]"; marker auto-injected; without ok/failPattern it tracks only progress/silence, never a completion verdict), watch-check for remote/file-less state (CI/cloud/health), and register only for custom policy/obligations; add semanticMode="shadow"|"active" for Jev review beyond patterns.',
       'On pi-relay wake: call watcher inspect first, act/report from fresh facts, then call relay_respond with deliveryRef.'
     ],
     parameters: Type.Object({
@@ -749,7 +749,7 @@ export default function watcherExtension(pi: PiExtensionAPI, options: WatcherExt
       semanticMode: Type.Optional(Type.Enum(['off', 'shadow', 'active'], {
         description: 'Jev semantic review: off (default), shadow (quiet), active (wake on blocker)'
       })),
-      requestId: Type.Optional(Type.String({ description: 'Idempotency key (writes/check)' })),
+      requestId: Type.Optional(Type.String({ description: 'Idempotency key (required except list/inspect)' })),
       watchId: Type.Optional(Type.String({ description: 'Watch id w-... (inspect/check/pause/close)' })),
       expectedControlRevision: Type.Optional(Type.Integer({ description: 'controlRevision (check/pause/close)' })),
       reason: Type.Optional(Type.String({ description: 'Reason (pause/close)' })),

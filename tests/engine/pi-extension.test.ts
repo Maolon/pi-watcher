@@ -789,4 +789,6 @@ test('extension: startup context budget — watcher schema + prompt guidelines s
   assert.match(guidelinesText, /__EXEC_EXIT__:0/);
   assert.match(guidelinesText, /watcher inspect/);
   assert.match(guidelinesText, /relay_respond/);
+  // Without declared patterns a file watch never yields a completion verdict; the model must not promise one
+  assert.match(guidelinesText, /never a completion verdict/);
 });
