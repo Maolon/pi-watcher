@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.7] - 2026-12-05
+
+### Changed
+- Smaller startup context: the `watcher` tool schema, prompt snippet and guidelines no longer repeat the same rules three times, so the tool adds about 830 tokens to a session's initial prompt instead of about 2,400. All routing rules stay: `watch-file` with the `__EXEC_EXIT__` patterns, `watch-check`, `semanticMode`, `watcher inspect` and `relay_respond`. The guidelines still say that a file watch without `okPattern`/`failPattern` tracks only progress and silence and never reports completion. A test now keeps the footprint under 3,200 characters.
+
 ## [0.1.6] - 2026-11-10
 
 ### Fixed
